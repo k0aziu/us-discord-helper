@@ -1,5 +1,6 @@
 {
   "name": "us_helper",
+  "version": "1.0.0",
   "module": "index.ts",
   "scripts": {
     "dev": "bun --watch run index.ts"
