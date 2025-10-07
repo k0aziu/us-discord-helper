@@ -1,5 +1,4 @@
 import { REST, Routes, SlashCommandBuilder } from "discord.js";
-
 const rest = new REST().setToken(Bun.env.BOT_TOKEN);
 
 // Command list
@@ -34,9 +33,19 @@ const inviteToVc = new SlashCommandBuilder()
   )
   .toJSON();
 
+const plan = new SlashCommandBuilder()
+  .setName('plan')
+  .setDescription('Wyświetla plan zajęć dla podanej grupy.')
+  .addIntegerOption(option =>
+    option.setName('grupa')
+      .setDescription('Numer grupy, dla której ma zostać wyświetlony plan.')
+      .setRequired(true)
+  )
+  .toJSON();
+
 await rest.put(
   Routes.applicationGuildCommands(Bun.env.CLIENT_ID, Bun.env.GUILD_ID),
   {
-    body: [changeVCName, inviteToVc, changeVCStatus],
+    body: [changeVCName, inviteToVc, changeVCStatus, plan],
   },
 );
